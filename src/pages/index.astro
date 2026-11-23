@@ -1,5 +1,4 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import ListaDyscyplin from '@/components/ListaDyscyplin.astro';
 import { getCollection } from 'astro:content';
@@ -28,13 +27,14 @@ const najnowsze = osiagniecia
 
 <h2>Dyscypliny</h2>
 <ListaDyscyplin />
-<h2>Najnowsze wpisy</h2>
+<h2>Najnowsze wyniki</h2>
 <ul>
-    {osiagniecia.map((o) => (
+    {najnowsze.map((o) => (
         <li>
-            <a href={`/sportowcy/${o.data.sportowcy[0].id}`}>{o.data.sportowcy[0].id}</a>
-            : {o.data.rok}, {o.data.zawody}
+          {o.data.rok}: {o.data.sportowcy.map((r) => nazwa(r.id)).join(', ')},
+          {' '}{o.data.zawody} ({etykiety[o.data.wynik]})
             </li>
         ))}
     </ul>
+    <p><a href="/wyniki">Wszystkie wyniki</a></p>
     </BaseLayout>

@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Okruszki from '@/components/Okruszki.astro';
-
+import { przycisk } from '@/components/PrzyciskOdwroc.astro';
 const sportowcy = (await getCollection('sportowcy')).sort((a, b) =>
     a.data.nazwisko.localeCompare(b.data.nazwisko, 'pl')
 );
@@ -11,7 +11,8 @@ const sportowcy = (await getCollection('sportowcy')).sort((a, b) =>
 <BaseLayout title="Sportowcy">
 <Okruszki sciezka={[{ nazwa: 'Sportowcy' }]} />
 <h1>Sportowcy</h1>
-<ul>
+<PrzyciskOdwroc cel="#lista" pierwsza="Sortuj: A-Z" druga="Sortuj: Z-A" />
+<ul id="lista">
     {sportowcy.map((s) => (
         <li>
             <a href={`/sportowcy/${s.id}`}>{s.data.imie} {s.data.nazwisko}</a>

@@ -19,7 +19,7 @@ const osiagniecia = defineCollection({
     loader: glob({ pattern: '**/*.json', base: './src/content/osiagniecia' }),
     schema: z.object({
         sportowcy: z.array(reference('sportowcy')).min(1),
-        rok: z.number().int(),
+        dataZawodow: z.coerce.date().optional(),
         zawody: z.string(),
         miejsce: z.string(),
         konkurencja: z.string(),

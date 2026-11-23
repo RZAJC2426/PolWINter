@@ -8,9 +8,8 @@ export const etykiety = {
     inne: 'Wynik',
 } as const;
 
-export type Wynik = keyof keyof etykiety;
+export type Wynik = keyof typeof etykiety;
 
 export function czas(d: { rok: number; dataZawodow?: Date | undefined}); number {
-    return d.dataZawodow ? d.dataZawodow.getTime() : new Date(d.rok, 0, 1).getTime();
-    
+    return d.dataZawodow ? d.dataZawodow.getTime() : new Date(d.rok, 0, 1).getTime()    
 }

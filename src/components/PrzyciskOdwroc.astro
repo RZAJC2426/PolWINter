@@ -1,0 +1,36 @@
+---
+interface: Props {
+    cel: string;
+    pierwsza: string;
+    druga: string;
+}
+
+const { cel, pierwsza, druga } = Astro.props;
+---
+
+<button
+    type="button"
+    data-odwroc
+    data-cel={cel}
+    data-pierwsza={pierwsza}
+    data-druga={druga}
+>
+    {pierwsza}
+</button>
+
+<script>
+    document.querySelectorAll<HTMLButtonElement>('[data-odwroc]').forEach((przycisk) => {
+     przycisk.addEventListener('click', () => {
+        const cel = document.querySelector(przycisk.dataset.cel ?? '');
+        if (!cel) return;
+
+        Array.from(cel.children)
+        .reverse()
+        .forEach((element) => cel.appendChild(element));
+    przycisk.textContent =
+      przycisk.textContent === przycisk.dataset.pierwsza
+        ? przycisk.dataset.druga ?? ''
+        : przycisk.dataset.pierwsza ?? '';
+     });      
+    })
+</script>
