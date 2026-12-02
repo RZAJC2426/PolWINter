@@ -20,11 +20,15 @@ const osiagniecia = defineCollection({
     schema: z.object({
         sportowcy: z.array(reference('sportowcy')).min(1),
         dataZawodow: z.coerce.date().optional(),
+        rok: z.number().int(),
         zawody: z.string(),
         miejsce: z.string(),
         konkurencja: z.string(),
         wynik: z.enum(['zloto', 'srebro', 'braz', 'top5', 'top10', 'zwyciestwo', 'inne' ]),
         zrodlo: z.url(),    
+    })
+    .refine((d) => !d.dataZawodow || d.dataZawodow.getUTCFullYear() === d.rok, {
+        message: 'Pole rok nie zgadza się z polem dataZawodow',
     }),
 })
 

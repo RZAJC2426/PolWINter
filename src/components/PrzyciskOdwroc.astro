@@ -1,5 +1,5 @@
 ---
-interface: Props {
+interface Props {
     cel: string;
     pierwsza: string;
     druga: string;
@@ -27,10 +27,11 @@ const { cel, pierwsza, druga } = Astro.props;
         Array.from(cel.children)
         .reverse()
         .forEach((element) => cel.appendChild(element));
+    
     przycisk.textContent =
       przycisk.textContent === przycisk.dataset.pierwsza
         ? przycisk.dataset.druga ?? ''
         : przycisk.dataset.pierwsza ?? '';
      });      
-    })
+    });
 </script>

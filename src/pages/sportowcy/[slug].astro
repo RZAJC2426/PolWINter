@@ -5,7 +5,7 @@ import Osiagniecie from '@/components/Osiagniecie.astro';
 import { nazwy } from '@/data/dyscypliny';
 import Okruszki from '@/components/Okruszki.astro';
 import { czas } from '@/utils/osiagniecia';
-import { przycisk } from '#/components/PrzyciskOdwroc.astro';
+import PrzyciskOdwroc from '@/components/PrzyciskOdwroc.astro';
 export async function getStaticPaths() {
     const sportowcy = await getCollection('sportowcy');
     return sportowcy.map((s) => ({
@@ -24,7 +24,7 @@ const { Content } = await render(s);
 const wszystkie = await getCollection('osiagniecia');
 const osiagniecia = wszystkie
     .filter((o) => o.data.sportowcy.some((r) => r.id === s.id))
-    .sort((a, b) => czas.(b.data) - czas(a.data));
+    .sort((a, b) => czas(b.data) - czas(a.data));
 ---
 
 <BaseLayout title={`${s.data.imie} ${s.data.nazwisko}`} description={s.data.krotkiOpis}>
@@ -45,6 +45,7 @@ const osiagniecia = wszystkie
 <div class="narzedzia">
 <h2>Osiągnięcia</h2>
 <PrzyciskOdwroc cel="wiersze" pierwsza="Od najnowszych" druga="Od najstarszych"/>
+</div>
 <div class="tabela">
 <table>
     <thead>

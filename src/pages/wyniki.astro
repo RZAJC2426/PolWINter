@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Okruszki from '@/components/Okruszki.astro';
 import PrzyciskOdwroc from '@/components/PrzyciskOdwroc.astro';
-import { czas, etykiety } from '@/utils/osiagniecia';
+import { czas, etykiety, formatData } from '@/utils/osiagniecia';
 import type { Wynik } from '@/utils/osiagniecia';
 
 const [osiagniecia, sportowcy] = await Promise.all([
@@ -83,7 +83,7 @@ const filtry = [
  ))}
 </div>
 
-<Div class="narzedzia">
+<div class="narzedzia">
     <p id="licznik" aria-live="polite"></p>
     <div class="przyciski">
      <button type="button" id="wyczysc">Wyczyść filtry </button>
@@ -91,7 +91,7 @@ const filtry = [
    </div>
 </div>
 
-<div class=""tabela">
+<div class="tabela">
     <table>
       <thead>
         <tr>
@@ -115,11 +115,11 @@ const filtry = [
         data-wynik={w.wynik}
         class={w.wynik === 'zloto' || w.wynik === 'zwyciestwo' ? 'top' : ''}
     >
-        <td>{w.rok}</td>
+        <td>{formatData(w)}</td>
         <td>
         {w.zawodnicy.map((z, i) => (
             <>
-                {i > 0 && ','}
+                {i > 0 && ', '}
                 <a href={`/sportowcy/${z.id}`}>{z.nazwa}</a>
             </>
         ))}
@@ -128,14 +128,14 @@ const filtry = [
         <td>{w.miejsce}</td>
         <td>{w.konkurencja}</td>
         <td class="wynik">{etykiety[w.wynik]}</td>
-        <td><a href={w.zrodlo} target="_blank" rel="noopener noreferrer">
+        <td><a href={w.zrodlo} target="_blank" rel="noopener noreferrer"> </a></td>
         </tr>   
      ))}
      </tbody>
     </table>
    </div>
 
-   <p id="brak hidden> Brak wyników dla wybranych filtrów.</p>
+   <p id="brak" hidden> Brak wyników dla wybranych filtrów.</p>
 </BaseLayout>
 
 <script>
@@ -176,9 +176,11 @@ const filtry = [
         const zAdresu = new URLSearchParams(location.search);
         selecty.forEach((s) => {
             const wartosc = zAdresu.get(s.dataset.filtr ?? '');
+            if (wartosc) s.value = wartosc;
+            s.addEventListener('change', zastosuj);
         });
 
-        wyczysc?addEventListener('click' () => {
+        wyczysc?.addEventListener('click', () => {
             selecty.forEach((s) => (s.value = ''));
             zastosuj();
         });
